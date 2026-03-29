@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>PastelCart | Dreamy E‑commerce</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: #f9f6f2;
+      color: #5e5b6b;
+    }
+    /* Pastel color scheme */
+    :root {
+      --pastel-pink: #ffe4e1;
+      --pastel-mint: #e0f7e8;
+      --pastel-lavender: #e9e4ff;
+      --pastel-peach: #ffefdf;
+      --pastel-blue: #e1f0fa;
+      --soft-coral: #ffb7b2;
+      --sage: #c7e9d0;
+    }
+    .site-header {
+      background: rgba(255, 248, 245, 0.96);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 18px rgba(0,0,0,0.02);
+      border-bottom: 1px solid #ffe0d4;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+    .nav-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #c084fc, #f9a8d4);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .logo i {
+      background: none;
+      color: #f9a8d4;
+    }
+    .auth-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: #fff9f7;
+      padding: 5px 18px 5px 22px;
+      border-radius: 50px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+    }
+    .btn {
+      border: none;
+      font-weight: 600;
+      padding: 8px 22px;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 0.85rem;
+    }
+    .btn-primary {
+      background: #c5a3ff;
+      color: white;
+      box-shadow: 0 2px 8px rgba(197,163,255,0.3);
+    }
+    .btn-primary:hover {
+      background: #b28eff;
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: white;
+      border: 1px solid #ffe0d4;
+    }
+    .btn-outline:hover {
+      border-color: #c5a3ff;
+      background: #faf5ff;
+    }
+    /* filters pastel */
+    .filters-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin: 28px 0 24px;
+      gap: 16px;
+    }
+    .chip-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      background: white;
+      border: 1px solid #ffddd1;
+      padding: 6px 20px;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: #8b7b8c;
+    }
+    .chip.active {
+      background: #e8d9ff;
+      border-color: #c5a3ff;
+      color: #4a3b5c;
+    }
+    .price-filter {
+      background: white;
+      padding: 4px 16px;
+      border-radius: 60px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .price-filter input {
+      width: 75px;
+      border: 1px solid #ffe0d4;
+      border-radius: 40px;
+      padding: 6px 10px;
+      background: #fffcf9;
+    }
+    /* product grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 28px;
+      margin: 32px 0;
+    }
+    .product-card {
+      background: white;
+      border-radius: 32px;
+      overflow: hidden;
+      transition: all 0.25s;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+      border: 1px solid #ffefe5;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 28px -10px rgba(0,0,0,0.08);
+      border-color: #fcd9cc;
+    }
+    .product-img {
+      height: 200px;
+      background: #fffaf5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+    }
+    .product-info {
+      padding: 18px;
+    }
+    .product-title {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .price {
+      font-weight: 800;
+      font-size: 1.3rem;
+      margin: 8px 0;
+      color: #9b6b9e;
+    }
+    .action-buttons {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .btn-cart {
+      flex: 1;
+      background: #f2ede8;
+      border: none;
+      padding: 8px 0;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-buy {
+      flex: 1;
+      background: #c5e0d4;
+      color: #4a5b4e;
+      border: none;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .wishlist-btn {
+      background: white;
+      border: 1px solid #ffd9cc;
+      border-radius: 40px;
+      width: 42px;
+      cursor: pointer;
+    }
+    /* panels */
+    .cart-panel, .orders-panel {
+      background: white;
+      border-radius: 32px;
+      padding: 24px;
+      margin: 24px 0;
+      border: 1px solid #ffefe5;
+    }
+    /* Amazon-style order success banner */
+    .order-success {
+      background: #e6f7ec;
+      border-left: 8px solid #7ac68f;
+      padding: 20px 24px;
+      border-radius: 28px;
+      margin: 20px 0;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      animation: fadeSlide 0.4s ease;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-10px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    .track-badge {
+      background: #ffe9df;
+      padding: 4px 14px;
+      border-radius: 60px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+    .admin-panel {
+      background: white;
+      border-radius: 32px;
+      padding: 28px;
+      margin: 28px 0;
+    }
+    .toggle-switch {
+      display: flex;
+      background: #f5efe9;
+      border-radius: 60px;
+      padding: 4px;
+      width: fit-content;
+    }
+    .toggle-option {
+      padding: 6px 24px;
+      border-radius: 40px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .toggle-option.active {
+      background: white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+    .modal-content {
+      background: white;
+      border-radius: 48px;
+      padding: 28px;
+      width: 380px;
+    }
+    input, select {
+      border-radius: 60px;
+      border: 1px solid #ffdbcf;
+      padding: 12px;
+      width: 100%;
+      margin: 8px 0;
+    }
+    @media (max-width: 700px) {
+      .container { padding: 0 16px; }
+      .products-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="site-header">
+  <div class="container">
+    <div class="nav-flex">
+      <div class="logo"><i class="fas fa-flower"></i> PastelCart</div>
+      <div id="authWidget"></div>
+    </div>
+  </div>
+</div>
+<div class="container" id="appMain"></div>
+
+<script>
+  // ---------- 30 BEAUTIFUL PASTEL PRODUCTS WITH IMAGES (emoji based but rich) ----------
+  let PRODUCTS = [
+    { id: 1, name: "Cotton Candy Hoodie", category: "clothing", price: 49, image: "🍬", stock: 20 },
+    { id: 2, name: "Rose Gold Watch", category: "accessories", price: 89, image: "⌚", stock: 15 },
+    { id: 3, name: "Lavender Sneakers", category: "footwear", price: 79, image: "👟", stock: 12 },
+    { id: 4, name: "Mint Backpack", category: "accessories", price: 59, image: "🎒", stock: 9 },
+    { id: 5, name: "Peachy Tee", category: "clothing", price: 29, image: "👕", stock: 30 },
+    { id: 6, name: "Cloud Slides", category: "footwear", price: 34, image: "🩰", stock: 18 },
+    { id: 7, name: "Strawberry Tote", category: "accessories", price: 45, image: "👜", stock: 10 },
+    { id: 8, name: "Pastel Denim Jacket", category: "clothing", price: 79, image: "🧥", stock: 8 },
+    { id: 9, name: "Iridescent Earbuds", category: "accessories", price: 99, image: "🎧", stock: 22 },
+    { id: 10, name: "Blush Flats", category: "footwear", price: 54, image: "👡", stock: 14 },
+    { id: 11, name: "Vanilla Scarf", category: "clothing", price: 25, image: "🧣", stock: 25 },
+    { id: 12, name: "Matcha Beanie", category: "clothing", price: 22, image: "🧢", stock: 17 },
+    { id: 13, name: "Sakura Watch Band", category: "accessories", price: 19, image: "⌚", stock: 33 },
+    { id: 14, name: "Unicorn Socks (3pk)", category: "clothing", price: 15, image: "🧦", stock: 40 },
+    { id: 15, name: "Glitter Star Sneakers", category: "footwear", price: 99, image: "👟", stock: 6 },
+    { id: 16, name: "Pastel Art Set", category: "accessories", price: 28, image: "🎨", stock: 12 },
+    { id: 17, name: "Bubblegum Crossbody", category: "accessories", price: 39, image: "👛", stock: 11 },
+    { id: 18, name: "Lilac Sweater", category: "clothing", price: 59, image: "🧥", stock: 9 },
+    { id: 19, name: "Rainbow Sandals", category: "footwear", price: 44, image: "👡", stock: 16 },
+    { id: 20, name: "Cotton Ball Pouch", category: "accessories", price: 24, image: "🧸", stock: 21 },
+    { id: 21, name: "Dreamy Nightlight", category: "accessories", price: 32, image: "💡", stock: 13 },
+    { id: 22, name: "Pink Lemonade Tee", category: "clothing", price: 33, image: "👕", stock: 27 },
+    { id: 23, name: "Cream Loafers", category: "footwear", price: 69, image: "👞", stock: 10 },
+    { id: 24, name: "Fairy Lights", category: "accessories", price: 18, image: "✨", stock: 35 },
+    { id: 25, name: "Macaron Makeup Bag", category: "accessories", price: 22, image: "🪞", stock: 19 },
+    { id: 26, name: "Terrazzo Phone Case", category: "accessories", price: 27, image: "📱", stock: 28 },
+    { id: 27, name: "Pastel Plushie", category: "accessories", price: 39, image: "🐻", stock: 15 },
+    { id: 28, name: "Cropped Cardigan", category: "clothing", price: 54, image: "🧥", stock: 11 },
+    { id: 29, name: "Bubble Slides", category: "footwear", price: 29, image: "👡", stock: 22 },
+    { id: 30, name: "Holographic Stickers", category: "accessories", price: 12, image: "🌟", stock: 50 }
+  ];
+
+  function saveProducts() { localStorage.setItem("pastel_products", JSON.stringify(PRODUCTS)); }
+  function loadProducts() {
+    const stored = localStorage.getItem("pastel_products");
+    if (stored) PRODUCTS = JSON.parse(stored);
+    else saveProducts();
+  }
+
+  // users & state
+  let currentUser = null;
+  let cart = [];
+  let orders = [];
+  let wishlist = [];
+
+  function initUsers() {
+    if (!localStorage.getItem("pastel_users")) {
+      const users = [
+        { id: 201, email: "admin@pastel.com", password: "admin123", role: "admin", name: "Luna Admin" },
+        { id: 202, email: "mia@pastel.com", password: "mia123", role: "customer", name: "Mia Rose" }
+      ];
+      localStorage.setItem("pastel_users", JSON.stringify(users));
+    }
+  }
+  function getUsers() { return JSON.parse(localStorage.getItem("pastel_users")); }
+  function saveCurrentUser() { if(currentUser) localStorage.setItem("pastel_current_user", JSON.stringify(currentUser)); else localStorage.removeItem("pastel_current_user"); }
+  function loadUserData() {
+    const storedUser = localStorage.getItem("pastel_current_user");
+    currentUser = storedUser ? JSON.parse(storedUser) : null;
+    if (currentUser) {
+      const cartStr = localStorage.getItem(`pastel_cart_${currentUser.id}`);
+      cart = cartStr ? JSON.parse(cartStr) : [];
+      const wishStr = localStorage.getItem(`pastel_wish_${currentUser.id}`);
+      wishlist = wishStr ? JSON.parse(wishStr) : [];
+    } else { cart = []; wishlist = []; }
+    const allOrders = localStorage.getItem("pastel_orders_all");
+    orders = allOrders ? JSON.parse(allOrders) : [];
+  }
+  function saveCart() { if(currentUser) localStorage.setItem(`pastel_cart_${currentUser.id}`, JSON.stringify(cart)); }
+  function saveWishlist() { if(currentUser) localStorage.setItem(`pastel_wish_${currentUser.id}`, JSON.stringify(wishlist)); }
+  function saveOrders() { localStorage.setItem("pastel_orders_all", JSON.stringify(orders)); }
+
+  function login(email, pass) {
+    const users = getUsers();
+    const found = users.find(u => u.email === email && u.password === pass);
+    if (found) {
+      currentUser = found;
+      saveCurrentUser();
+      loadUserData();
+      renderApp();
+      return true;
+    } else { alert("Invalid login. Use admin@pastel.com/admin123 or mia@pastel.com/mia123"); return false; }
+  }
+  function logout() { currentUser = null; saveCurrentUser(); renderApp(); }
+
+  // Cart helpers
+  function addToCart(product, qty = 1) {
+    const existing = cart.find(i => i.id === product.id);
+    if (existing) existing.quantity += qty;
+    else cart.push({ ...product, quantity: qty });
+    saveCart();
+    renderApp();
+  }
+  function updateCartQty(id, newQty) {
+    if (newQty <= 0) cart = cart.filter(i => i.id !== id);
+    else {
+      const item = cart.find(i => i.id === id);
+      if (item) item.quantity = newQty;
+    }
+    saveCart();
+    renderApp();
+  }
+  function toggleWishlist(product) {
+    const exists = wishlist.find(w => w.id === product.id);
+    if (exists) wishlist = wishlist.filter(w => w.id !== product.id);
+    else wishlist.push(product);
+    saveWishlist();
+    renderApp();
+  }
+
+  // AMAZON-STYLE ORDER PLACED with success banner
+  let orderSuccessMessage = null; // store temp message
+  function placeOrder(instantBuy = false) {
+    if (!currentUser) { alert("Please login first"); return false; }
+    if (cart.length === 0) { alert("Your cart is empty"); return false; }
+    const total = cart.reduce((s, i) => s + i.price * i.quantity, 0);
+    const newOrder = {
+      id: Date.now(),
+      userId: currentUser.id,
+      userEmail: currentUser.email,
+      items: cart.map(i => ({ id: i.id, name: i.name, price: i.price, quantity: i.quantity, image: i.image })),
+      total,
+      status: "Order Placed",
+      date: new Date().toLocaleString(),
+      tracking: "🛍️ Your order has been placed! Estimated delivery: 3-5 days",
+      deliveryStatus: "Confirmed"
+    };
+    orders.unshift(newOrder);
+    saveOrders();
+    cart = [];
+    saveCart();
+    // set success message like Amazon "Thank you, your order has been placed"
+    orderSuccessMessage = { orderId: newOrder.id, total: total, timestamp: Date.now() };
+    renderApp();
+    // auto clear message after 6 sec
+    setTimeout(() => { if(orderSuccessMessage) { orderSuccessMessage = null; renderApp(); } }, 6000);
+    return true;
+  }
+
+  function buyNow(product) {
+    addToCart(product, 1);
+    placeOrder();
+  }
+
+  // Admin functions
+  function addProduct(prod) { PRODUCTS.push({ ...prod, id: Date.now() }); saveProducts(); renderApp(); }
+  function deleteProduct(id) { PRODUCTS = PRODUCTS.filter(p => p.id !== id); saveProducts(); renderApp(); }
+  function updateOrderStatus(orderId, status, trackMsg) {
+    orders = orders.map(o => o.id === orderId ? { ...o, status, tracking: trackMsg } : o);
+    saveOrders();
+    renderApp();
+  }
+
+  // UI states
+  let activeCategory = "all";
+  let searchQuery = "";
+  let priceMax = 200;
+  let priceMin = 0;
+  let showModal = false;
+  let adminViewMode = "products";
+  let newProductForm = { name: "", category: "clothing", price: 30, image: "🌸" };
+  let customerViewMode = localStorage.getItem("pastel_cust_view") || "shop"; // shop or orders
+
+  function renderApp() {
+    loadProducts();
+    loadUserData();
+    const root = document.getElementById("appMain");
+    const authDiv = document.getElementById("authWidget");
+
+    if (!currentUser) {
+      authDiv.innerHTML = `<div class="auth-card"><button class="btn btn-primary" id="showLoginBtn">Login</button><button class="btn-outline" id="guestBtn">Guest Demo</button></div>`;
+      root.innerHTML = `
+        <div style="max-width:450px; margin:80px auto; background:white; border-radius:48px; padding:40px; text-align:center;">
+          <i class="fas fa-heart" style="color:#f9a8d4; font-size:3rem;"></i>
+          <h2 style="margin:20px 0;">pastel paradise</h2>
+          <input id="loginEmail" placeholder="Email" style="width:100%; margin:8px 0;"><input id="loginPass" type="password" placeholder="Password" style="width:100%;">
+          <button class="btn-primary" id="doLoginBtn" style="width:100%; margin-top:12px;">Sign in</button>
+          <p style="margin-top:18px;">demo: admin@pastel.com/admin123 | mia@pastel.com/mia123</p>
+        </div>
+      `;
+      document.getElementById("doLoginBtn")?.addEventListener("click", () => login(document.getElementById("loginEmail").value, document.getElementById("loginPass").value));
+      document.getElementById("guestBtn")?.addEventListener("click", () => {
+        const users = getUsers();
+        const newId = Date.now();
+        users.push({ id: newId, email: "guest@pastel.com", password: "guest", role: "customer", name: "Pastel Lover" });
+        localStorage.setItem("pastel_users", JSON.stringify(users));
+        login("guest@pastel.com", "guest");
+      });
+      return;
+    }
+
+    const isAdmin = currentUser.role === "admin";
+    authDiv.innerHTML = `<div class="auth-card"><i class="fas fa-cloud-moon"></i> ${currentUser.name} <span style="background:#ffefe5; padding:2px 12px; border-radius:40px;">${currentUser.role}</span><button class="btn-outline" id="logoutBtn">Logout</button></div>`;
+
+    // Admin Panel (full product mgmt)
+    if (isAdmin) {
+      const filteredAdmin = PRODUCTS.filter(p => {
+        if (activeCategory !== "all" && p.category !== activeCategory) return false;
+        if (searchQuery && !p.name.toLowerCase().includes(searchQuery.toLowerCase())) return false;
+        if (p.price > priceMax || p.price < priceMin) return false;
+        return true;
+      });
+      root.innerHTML = `
+        <div class="admin-panel">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap;"><h2>🌸 Admin Studio</h2><button id="addAdminProductBtn" class="btn-primary" style="background:#d4c2fd;">+ Add Product</button></div>
+          <div class="filters-bar"><div class="chip-group">${["all","clothing","footwear","accessories"].map(c => `<span class="chip ${activeCategory===c?'active':''}" data-cat="${c}">${c}</span>`).join('')}</div>
+          <div class="price-filter"><input id="adminMin" placeholder="Min" value="${priceMin}"><input id="adminMax" placeholder="Max" value="${priceMax}"></div><input id="adminSearch" placeholder="🔍 search" value="${searchQuery}"></div>
+          <div class="toggle-switch"><div class="toggle-option ${adminViewMode==='products'?'active':''}" data-admode="products">📦 Products</div><div class="toggle-option ${adminViewMode==='orders'?'active':''}" data-admode="orders">📋 All Orders</div></div>
+          <div id="adminArea">${adminViewMode === 'products' ? filteredAdmin.map(p => `<div style="display:flex; justify-content:space-between; align-items:center; background:#fffaf5; margin:10px 0; padding:12px 20px; border-radius:60px;"><span>${p.image} ${p.name} | $${p.price} | ${p.category}</span><button class="delAdminBtn" data-id="${p.id}" style="background:none; color:#f4acb7;"><i class="fas fa-trash-alt"></i></button></div>`).join('') : 
+          orders.map(o => `<div style="background:#fff9f5; border-radius:28px; padding:16px; margin-bottom:16px;"><div><strong>Order #${o.id}</strong> - ${o.userEmail}</div><div>Total: $${o.total} | Status: ${o.status}</div><div>${o.tracking}</div><select id="stat_${o.id}"><option ${o.status==='Order Placed'?'selected':''}>Order Placed</option><option ${o.status==='Shipped'?'selected':''}>Shipped</option><option ${o.status==='Delivered'?'selected':''}>Delivered</option></select><input id="track_${o.id}" value="${o.tracking}"><button class="updateAdminOrderBtn" data-id="${o.id}">Update</button></div>`).join('')}</div>
+        </div>
+      `;
+      document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", e => { activeCategory = e.target.dataset.cat; renderApp(); }));
+      document.getElementById("adminMin")?.addEventListener("change", e => { priceMin = +e.target.value||0; renderApp(); });
+      document.getElementById("adminMax")?.addEventListener("change", e => { priceMax = +e.target.value||200; renderApp(); });
+      document.getElementById("adminSearch")?.addEventListener("input", e => { searchQuery = e.target.value; renderApp(); });
+      document.querySelectorAll(".delAdminBtn").forEach(btn => btn.addEventListener("click", e => { if(confirm("delete product?")) deleteProduct(parseInt(btn.dataset.id)); }));
+      document.getElementById("addAdminProductBtn")?.addEventListener("click", () => { showModal = true; renderModal(); });
+      document.querySelectorAll(".toggle-option").forEach(t => t.addEventListener("click", e => { adminViewMode = e.target.dataset.admode; renderApp(); }));
+      document.querySelectorAll(".updateAdminOrderBtn").forEach(btn => btn.addEventListener("click", e => {
+        const oid = parseInt(btn.dataset.id);
+        const newStat = document.getElementById(`stat_${oid}`).value;
+        const newTrack = document.getElementById(`track_${oid}`).value;
+        updateOrderStatus(oid, newStat, newTrack);
+      }));
+    } 
+    else {
+      // CUSTOMER VIEW with Amazon-style order placed banner
+      let filteredCust = PRODUCTS.filter(p => {
+        if (activeCategory !== "all" && p.category !== activeCategory) return false;
+        if (searchQuery && !p.name.toLowerCase().includes(searchQuery.toLowerCase())) return false;
+        if (p.price > priceMax || p.price < priceMin) return false;
+        return true;
+      });
+      const cartTotal = cart.reduce((s,i)=> s + i.price*i.quantity,0);
+      const successBanner = orderSuccessMessage ? `<div class="order-success"><i class="fas fa-check-circle" style="font-size:2rem; color:#5c9e6b;"></i><div><h3>🎉 Order placed successfully!</h3><p>Your order #${orderSuccessMessage.orderId} total $${orderSuccessMessage.total}. You will receive a confirmation email shortly.</p></div></div>` : '';
+      root.innerHTML = `
+        <div class="filters-bar">
+          <div class="chip-group">${["all","clothing","footwear","accessories"].map(c => `<span class="chip ${activeCategory===c?'active':''}" data-cat="${c}">${c}</span>`).join('')}</div>
+          <div class="price-filter"><input id="custMin" placeholder="Min" value="${priceMin}"><input id="custMax" placeholder="Max" value="${priceMax}"></div>
+          <div class="search-wrapper"><input id="custSearch" placeholder="🔍 search" value="${searchQuery}"></div>
+        </div>
+        <div class="toggle-switch" style="margin-bottom:20px;">
+          <div class="toggle-option ${customerViewMode==='shop'?'active':''}" data-custview="shop">🛍️ Shop</div>
+          <div class="toggle-option ${customerViewMode==='orders'?'active':''}" data-custview="orders">📦 My Orders</div>
+        </div>
+        ${successBanner}
+        <div id="custDynamic">
+          ${customerViewMode === 'orders' ? `
+            <div class="orders-panel"><h3>🧾 Your Order History</h3>${orders.filter(o=>o.userId===currentUser.id).length===0 ? '<p>No orders yet. Start shopping 🍰</p>' : orders.filter(o=>o.userId===currentUser.id).map(order => `
+              <div style="background:#fffaf5; border-radius:28px; padding:18px; margin-bottom:18px;">
+                <div><strong>Order #${order.id}</strong> | ${order.date}</div>
+                <div>Total: $${order.total} | Status: <span class="track-badge">${order.status}</span></div>
+                <div>📦 ${order.tracking}</div>
+                <div style="font-size:0.8rem;">Items: ${order.items.map(i=>`${i.name} x${i.quantity}`).join(', ')}</div>
+              </div>
+            `).join('')}</div>
+          ` : `
+            <div class="products-grid">
+              ${filteredCust.map(p => `
+                <div class="product-card">
+                  <div class="product-img">${p.image}</div>
+                  <div class="product-info">
+                    <div class="product-title">${p.name}</div>
+                    <div class="price">$${p.price}</div>
+                    <div class="action-buttons">
+                      <button class="btn-cart addCartCust" data-id="${p.id}"><i class="fas fa-cart-plus"></i> Cart</button>
+                      <button class="btn-buy buyNowCust" data-id="${p.id}"><i class="fas fa-bolt"></i> Buy Now</button>
+                      <button class="wishlist-btn wishCust" data-id="${p.id}" style="color:${wishlist.some(w=>w.id===p.id)?'#f9a8d4':'#d4c2fd'}"><i class="fas fa-heart"></i></button>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+            <div class="cart-panel">
+              <h3>🛒 Your Cart (${cart.reduce((a,b)=>a+b.quantity,0)})</h3>
+              ${cart.length===0?'<p>✨ Cart is empty, add some pastel vibes</p>':cart.map(item => `
+                <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 0;"><div><strong>${item.name}</strong> $${item.price}</div><div><button class="cartDec" data-id="${item.id}">-</button> ${item.quantity} <button class="cartInc" data-id="${item.id}">+</button> <button class="cartRemove" data-id="${item.id}" style="color:#f4acb7;">✖</button></div><div>$${item.price * item.quantity}</div></div>
+              `).join('')}
+              ${cart.length ? `<div style="text-align:right;"><strong>Total: $${cartTotal}</strong> <button id="placeOrderBtn" class="btn-primary" style="background:#b7d7e8;">Place Order</button></div>` : ''}
+            </div>
+            <div class="cart-panel"><h3>💖 Wishlist</h3><div style="display:flex; flex-wrap:wrap; gap:10px;">${wishlist.map(w => `<span style="background:#fff2e6; padding:6px 18px; border-radius:60px;">${w.image} ${w.name} <button class="removeWish" data-id="${w.id}">✖</button></span>`).join('')}</div></div>
+          `}
+        </div>
+      `;
+      // attach events for customer
+      document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", e => { activeCategory = e.target.dataset.cat; renderApp(); }));
+      document.getElementById("custMin")?.addEventListener("change", e => { priceMin = +e.target.value||0; renderApp(); });
+      document.getElementById("custMax")?.addEventListener("change", e => { priceMax = +e.target.value||200; renderApp(); });
+      document.getElementById("custSearch")?.addEventListener("input", e => { searchQuery = e.target.value; renderApp(); });
+      document.querySelectorAll(".addCartCust").forEach(btn => btn.addEventListener("click", e => { const prod = PRODUCTS.find(p=>p.id==parseInt(btn.dataset.id)); if(prod) addToCart(prod); }));
+      document.querySelectorAll(".buyNowCust").forEach(btn => btn.addEventListener("click", e => { const prod = PRODUCTS.find(p=>p.id==parseInt(btn.dataset.id)); if(prod) buyNow(prod); }));
+      document.querySelectorAll(".wishCust").forEach(btn => btn.addEventListener("click", e => { const prod = PRODUCTS.find(p=>p.id==parseInt(btn.dataset.id)); if(prod) toggleWishlist(prod); }));
+      document.querySelectorAll(".cartDec").forEach(btn => btn.addEventListener("click", e => { const id = parseInt(btn.dataset.id); const item = cart.find(i=>i.id===id); if(item && item.quantity>1) updateCartQty(id, item.quantity-1); else updateCartQty(id,0); }));
+      document.querySelectorAll(".cartInc").forEach(btn => btn.addEventListener("click", e => { const id = parseInt(btn.dataset.id); const item = cart.find(i=>i.id===id); if(item) updateCartQty(id, item.quantity+1); }));
+      document.querySelectorAll(".cartRemove").forEach(btn => btn.addEventListener("click", e => { updateCartQty(parseInt(btn.dataset.id),0); }));
+      document.getElementById("placeOrderBtn")?.addEventListener("click", () => placeOrder());
+      document.querySelectorAll(".removeWish").forEach(btn => btn.addEventListener("click", e => { const prod = PRODUCTS.find(p=>p.id==parseInt(btn.dataset.id)); if(prod) toggleWishlist(prod); }));
+      document.querySelectorAll(".toggle-option").forEach(opt => opt.addEventListener("click", e => { customerViewMode = opt.dataset.custview; localStorage.setItem("pastel_cust_view", customerViewMode); renderApp(); }));
+    }
+    document.getElementById("logoutBtn")?.addEventListener("click", logout);
+  }
+
+  function renderModal() {
+    if (!showModal) return;
+    const div = document.createElement("div");
+    div.className = "modal";
+    div.innerHTML = `<div class="modal-content"><h3>🌸 Add Pastel Product</h3><input id="modalName" placeholder="Name"><select id="modalCat"><option>clothing</option><option>footwear</option><option>accessories</option></select><input id="modalPrice" placeholder="Price"><input id="modalImg" placeholder="Emoji"><button id="modalConfirm" class="btn-primary">Add</button><button id="modalClose">Cancel</button></div>`;
+    document.body.appendChild(div);
+    document.getElementById("modalConfirm").addEventListener("click", () => {
+      addProduct({ name: document.getElementById("modalName").value, category: document.getElementById("modalCat").value, price: +document.getElementById("modalPrice").value, image: document.getElementById("modalImg").value || "🌸", stock: 10 });
+      showModal = false;
+      div.remove();
+      renderApp();
+    });
+    document.getElementById("modalClose").addEventListener("click", () => { showModal = false; div.remove(); renderApp(); });
+  }
+
+  initUsers();
+  loadProducts();
+  loadUserData();
+  renderApp();
+</script>
+</body>
+</html>
